@@ -2,27 +2,34 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-8 border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-6">
+    <footer className="py-8 border-t border-[#222]">
+      <div className="container">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold gradient-text">Jamin</span>
-            <span className="text-gray-400">|</span>
-            <span className="text-gray-400">个人作品集</span>
-          </div>
-
-          <p className="text-gray-400 text-sm text-center">
-            © {currentYear} Jamin. 用 ❤️ 和 Next.js 构建
+          <p className="text-small">
+            © {currentYear} Jamin. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-4">
-            <a
-              href="#hero"
-              className="text-gray-400 hover:text-white transition-colors text-sm"
-            >
-              回到顶部 ↑
+          <div className="flex items-center gap-6">
+            <a href="#work" className="text-small hover:text-white transition-colors">
+              Work
+            </a>
+            <a href="#about" className="text-small hover:text-white transition-colors">
+              About
+            </a>
+            <a href="#contact" className="text-small hover:text-white transition-colors">
+              Contact
             </a>
           </div>
+
+          <a
+            href="#"
+            className="text-small hover:text-white transition-colors flex items-center gap-2"
+          >
+            Back to top
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            </svg>
+          </a>
         </div>
       </div>
     </footer>

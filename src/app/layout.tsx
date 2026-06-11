@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Jamin | 全栈开发者 & UI/UX 设计师",
-  description: "个人作品集网站 - 专注于创造优雅、高性能的数字化体验",
-  keywords: ["全栈开发", "前端开发", "React", "Next.js", "UI/UX设计"],
+  title: "Jamin | Full Stack Developer & UI/UX Designer",
+  description: "Personal portfolio - Crafting thoughtful digital experiences that blend aesthetics with functionality.",
+  keywords: ["Full Stack Developer", "UI/UX Designer", "React", "Next.js", "Web Development"],
   authors: [{ name: "Jamin" }],
   openGraph: {
-    title: "Jamin | 全栈开发者 & UI/UX 设计师",
-    description: "个人作品集网站 - 专注于创造优雅、高性能的数字化体验",
+    title: "Jamin | Full Stack Developer & UI/UX Designer",
+    description: "Personal portfolio - Crafting thoughtful digital experiences.",
     type: "website",
   },
 };
@@ -19,8 +19,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className="h-full antialiased">
+      <body className="min-h-full flex flex-col bg-[#0a0a0a] text-[#fafafa]">
+        {children}
+      </body>
     </html>
   );
 }
