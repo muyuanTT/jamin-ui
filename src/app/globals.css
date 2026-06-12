@@ -1,11 +1,53 @@
 @import "tailwindcss";
 
 :root {
+  /* Core colors - High contrast for accessibility (4.5:1 minimum) */
   --background: #0a0a0a;
   --foreground: #fafafa;
-  --muted: #737373;
+  --muted: #a3a3a3;  /* Improved contrast from #737373 */
   --accent: #ffffff;
-  --accent-secondary: #a3a3a3;
+  --accent-secondary: #d4d4d4;
+
+  /* Semantic colors */
+  --surface: #171717;
+  --surface-hover: #262626;
+  --border: #262626;
+  --border-hover: #404040;
+
+  /* Spacing scale - 4pt/8dp system */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Typography - Base 16px, line-height 1.5 */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-5xl: 3.5rem;
+  --font-size-6xl: 4.5rem;
+  --font-size-7xl: 6rem;
+
+  /* Animation - 150-300ms for interactions */
+  --transition-fast: 150ms;
+  --transition-base: 200ms;
+  --transition-slow: 300ms;
+
+  /* Touch targets - Min 44x44px */
+  --touch-target: 44px;
 }
 
 @theme inline {
@@ -14,6 +56,10 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-secondary: var(--accent-secondary);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -26,18 +72,21 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-size: var(--font-size-base);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* Custom scrollbar - minimal */
+/* Custom scrollbar - Minimal */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -47,29 +96,39 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: var(--border);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--border-hover);
 }
 
-/* Selection */
+/* Selection - High contrast */
 ::selection {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.2);
   color: var(--foreground);
 }
 
-/* Focus styles */
+/* Focus styles - Visible focus rings (2-4px) */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
+/* Remove default focus for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* Smooth transitions */
 a, button {
-  transition: all 0.2s ease;
+  transition: all var(--transition-base) ease;
+}
+
+/* Touch target minimum size */
+button, a, input, textarea, select {
+  min-height: var(--touch-target);
 }
 
 /* Container */
@@ -77,70 +136,73 @@ a, button {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--space-6);
 }
 
 @media (min-width: 768px) {
   .container {
-    padding: 0 48px;
+    padding: 0 var(--space-12);
   }
 }
 
 /* Typography */
 .text-display {
-  font-size: clamp(3rem, 8vw, 7rem);
+  font-size: clamp(var(--font-size-5xl), 8vw, var(--font-size-7xl));
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .text-heading {
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(var(--font-size-3xl), 5vw, var(--font-size-5xl));
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
 .text-subheading {
-  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-size: clamp(var(--font-size-lg), 2.5vw, var(--font-size-2xl));
   font-weight: 400;
   color: var(--muted);
+  line-height: 1.5;
 }
 
 .text-body {
-  font-size: 1rem;
+  font-size: var(--font-size-base);
   line-height: 1.7;
   color: var(--accent-secondary);
 }
 
 .text-small {
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
   color: var(--muted);
 }
 
 /* Section */
 .section {
-  padding: 120px 0;
+  padding: var(--space-20) 0;
 }
 
 @media (min-width: 768px) {
   .section {
-    padding: 160px 0;
+    padding: var(--space-24) 0;
   }
 }
 
-/* Button */
+/* Button - Min 44px touch target */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 24px;
-  font-size: 0.875rem;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--font-size-sm);
   font-weight: 500;
   text-decoration: none;
   border: none;
   cursor: pointer;
-  transition: all 0.2s ease;
+  min-height: var(--touch-target);
+  transition: all var(--transition-base) ease;
 }
 
 .btn-primary {
@@ -150,34 +212,45 @@ a, button {
 
 .btn-primary:hover {
   background: var(--accent-secondary);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
 }
 
 .btn-secondary {
   background: transparent;
   color: var(--foreground);
-  border: 1px solid #333;
+  border: 1px solid var(--border);
 }
 
 .btn-secondary:hover {
-  border-color: var(--foreground);
+  border-color: var(--border-hover);
+  background: var(--surface);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* Card */
 .card {
   background: transparent;
-  border: 1px solid #222;
-  transition: all 0.3s ease;
+  border: 1px solid var(--border);
+  transition: all var(--transition-base) ease;
 }
 
 .card:hover {
-  border-color: #444;
+  border-color: var(--border-hover);
   transform: translateY(-4px);
 }
 
 /* Grid */
 .grid {
   display: grid;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 @media (min-width: 768px) {
@@ -194,10 +267,10 @@ a, button {
 .divider {
   width: 100%;
   height: 1px;
-  background: #222;
+  background: var(--border);
 }
 
-/* Fade in animation */
+/* Fade in animation - Respect reduced motion */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -210,13 +283,26 @@ a, button {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.6s ease forwards;
+  animation: fadeIn var(--transition-slow) ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 /* Stagger children */
 .stagger > * {
   opacity: 0;
-  animation: fadeIn 0.6s ease forwards;
+  animation: fadeIn var(--transition-slow) ease forwards;
 }
 
 .stagger > *:nth-child(1) { animation-delay: 0.1s; }
@@ -225,3 +311,21 @@ a, button {
 .stagger > *:nth-child(4) { animation-delay: 0.4s; }
 .stagger > *:nth-child(5) { animation-delay: 0.5s; }
 .stagger > *:nth-child(6) { animation-delay: 0.6s; }
+
+/* Line clamp utility */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Form inputs - Min 44px touch target */
+input, textarea, select {
+  font-family: inherit;
+  font-size: var(--font-size-base);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
+}
